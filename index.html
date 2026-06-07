@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="th" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เส้นทางสู่การเป็นผู้ประกอบการรุ่นใหม่ - ธีมสีม่วง & ที่ปรึกษา AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // กำหนดการตั้งค่า Tailwind สำหรับ Dark Mode ด้วยคลาส
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons for beautiful UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Prompt (Thai/English font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .active-nav {
+            color: #a855f7; /* Purple 500 */
+            border-bottom: 2px solid #a855f7;
+        }
+        /* สมูททรานซิชันสำหรับเปลี่ยนธีม */
+        .theme-transition, .theme-transition * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, text-color 0.3s ease, fill 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 theme-transition">
+
+    <!-- NAV BAR (Responsive Header) -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-transparent dark:border-slate-800 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center space-x-2">
+                    <div class="bg-purple-600 text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Biz<span class="text-purple-600 dark:text-purple-400">StartUp</span></span>
+                </div>
+                
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#hero" class="nav-link text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-2">หน้าแรก</a>
+                    <a href="#mindset" class="nav-link text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-2">แนวคิดผู้ประกอบการ</a>
+                    <a href="#steps" class="nav-link text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-2">ขั้นตอนเริ่มธุรกิจ</a>
+                    <a href="#business-canvas" class="nav-link text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-2">แผนธุรกิจ</a>
+                    <a href="#ai-clinic" class="nav-link text-purple-600 dark:text-purple-400 hover:text-purple-700 transition-colors py-2 font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> คลินิก AI
+                    </a>
+                    <a href="#quiz" class="nav-link text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors py-2">แบบทดสอบ</a>
+                    
+                    <!-- Day/Night Mode Toggle (Desktop) -->
+                    <button id="theme-toggle-desktop" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none" title="เปลี่ยนโหมดสี">
+                        <i id="theme-icon-desktop" class="fa-solid fa-moon text-xl"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Header Right Actions -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <!-- Day/Night Mode Toggle (Mobile Menu Bar) -->
+                    <button id="theme-toggle-mobile-bar" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none" title="เปลี่ยนโหมดสี">
+                        <i id="theme-icon-mobile-bar" class="fa-solid fa-moon text-xl"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-purple-600 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-inner theme-transition">
+            <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">หน้าแรก</a>
+            <a href="#mindset" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">แนวคิดผู้ประกอบการ</a>
+            <a href="#steps" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">ขั้นตอนเริ่มธุรกิจ</a>
+            <a href="#business-canvas" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">แผนธุรกิจ</a>
+            <a href="#ai-clinic" class="block px-3 py-2 rounded-md text-base font-bold text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors">✨ คลินิกที่ปรึกษา AI</a>
+            <a href="#quiz" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">แบบทดสอบประเมินตนเอง</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        
+        <!-- HERO SECTION (หน้าแรก) -->
+        <section id="hero" class="relative overflow-hidden bg-slate-900 text-white py-20 lg:py-32">
+            <!-- Background Decoration Grid -->
+            <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:30px_30px]"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-semibold uppercase tracking-wider">
+                            เริ่มต้นการเดินทางสายธุรกิจของคุณที่นี่
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            เปลี่ยนไอเดียสร้างสรรค์ <br>
+                            <span class="text-purple-400 bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent">สู่ธุรกิจที่ประสบความสำเร็จ</span>
+                        </h1>
+                        <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                            การเป็นผู้ประกอบการไม่ใช่แค่เรื่องของโชคชะตา แต่คือการผสมผสานระหว่างวิธีคิด (Mindset) ทักษะ และกระบวนการที่เป็นระบบ ค้นพบองค์ความรู้พื้นฐานและทดลองใช้เครื่องมือวิเคราะห์ระดับแนวหน้าได้ที่นี่
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#ai-clinic" class="px-8 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition shadow-lg shadow-purple-500/20 text-center flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-brain"></i> ปรึกษาแผนธุรกิจด้วย AI อัจฉริยะ
+                            </a>
+                            <a href="#quiz" class="px-8 py-3 bg-slate-800 text-white border border-slate-700 font-medium rounded-lg hover:bg-slate-700 transition text-center">
+                                ทำแบบทดสอบผู้ประกอบการ
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Decorative Graphic -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+                            <!-- Gradient Blobs -->
+                            <div class="absolute inset-0 bg-purple-600 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+                            <div class="absolute inset-10 bg-fuchsia-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse delay-75"></div>
+                            <!-- Core Card -->
+                            <div class="absolute inset-0 flex flex-col justify-center items-center bg-slate-800/80 border border-slate-700 rounded-3xl p-8 shadow-2xl backdrop-blur-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles text-6xl text-purple-400 mb-6 animate-bounce"></i>
+                                <h3 class="text-xl font-bold mb-2 text-white">ระบบจำลองการโค้ชด้วย AI</h3>
+                                <p class="text-slate-400 text-center text-sm">
+                                    "เราเชื่อมโยงพลังการประมวลผลของ Gemini เพื่อตอบคำถามและปั้นโครงร่างแผนการดำเนินงานแบบทันท่วงที"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: MINDSET & SKILLS (แนวคิดและทักษะที่ต้องมี) -->
+        <section id="mindset" class="py-20 bg-white dark:bg-slate-900 border-b border-transparent dark:border-slate-800 theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl mb-4">
+                        คุณลักษณะและแนวคิดของผู้ประกอบการ (Entrepreneurial Mindset)
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        ความสำเร็จในธุรกิจเริ่มต้นที่ความคิด นี่คือ 4 เสาหลักทางความคิดและทักษะสำคัญที่ผู้ประกอบการยุคดิจิทัลต้องพัฒนา
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 p-8 rounded-2xl hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center rounded-xl mb-6 group-hover:bg-purple-600 group-hover:text-white dark:group-hover:bg-purple-500 transition-all duration-300">
+                            <i class="fa-solid fa-seedling text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Growth Mindset</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            พร้อมจะเรียนรู้และพัฒนาตัวเองอยู่เสมอ มองความล้มเหลวเป็นโอกาสในการเรียนรู้ ไม่กลัวการเปลี่ยนแปลง
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 p-8 rounded-2xl hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 flex items-center justify-center rounded-xl mb-6 group-hover:bg-violet-600 group-hover:text-white dark:group-hover:bg-violet-500 transition-all duration-300">
+                            <i class="fa-solid fa-puzzle-piece text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Problem Solving</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            ธุรกิจเกิดขึ้นมาเพื่อ "แก้ปัญหา" ให้ผู้คน ทักษะในการมองเห็นช่องว่างและการแก้ไขปัญหาที่ตอบโจทย์จึงเป็นหัวใจสำคัญ
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 p-8 rounded-2xl hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center rounded-xl mb-6 group-hover:bg-fuchsia-600 group-hover:text-white dark:group-hover:bg-fuchsia-500 transition-all duration-300">
+                            <i class="fa-solid fa-coins text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Financial Literacy</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            ความเข้าใจทางด้านการเงิน กระแสเงินสด ต้นทุน และโครงสร้างรายได้ เป็นตัวชี้วัดความอยู่รอดของธุรกิจ
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 p-8 rounded-2xl hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-400 flex items-center justify-center rounded-xl mb-6 group-hover:bg-pink-600 group-hover:text-white dark:group-hover:bg-pink-500 transition-all duration-300">
+                            <i class="fa-solid fa-arrow-trend-up text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Adaptability</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            ความสามารถในการยืดหยุ่นและปรับปรุงโมเดลธุรกิจได้อย่างรวดเร็ว เพื่อรองรับความผันผวนของตลาดและเทคโนโลยี
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: STEPS TO START (ขั้นตอนการเริ่มต้นธุรกิจ) -->
+        <section id="steps" class="py-20 bg-slate-50 dark:bg-slate-950 border-t border-b border-slate-100 dark:border-slate-800 theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl mb-4">
+                        5 ขั้นตอนในการเปลี่ยนไอเดียให้กลายเป็นธุรกิจจริง
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        จากความคิดฟุ้งซ่านในหัวสู่แนวทางการทำงานอย่างเป็นระบบที่เป็นขั้นตอนปฏิบัติได้จริง
+                    </p>
+                </div>
+
+                <!-- Timeline / Steps -->
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- Vertical Line (Desktop only) -->
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-purple-200 dark:bg-purple-900"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 md:mb-16">
+                        <div class="w-full md:w-[45%] order-2 md:order-1 text-center md:text-right">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">1. ค้นหาไอเดียและตรวจสอบปัญหา</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">
+                                ค้นหาว่าปัญหาของผู้บริโภคคืออะไร แล้วเราจะหาทางแก้ปัญหานั้นได้อย่างไร สัมภาษณ์พูดคุยกับลูกค้ากลุ่มเป้าหมายเพื่อยืนยันว่าปัญหานี้มีอยู่จริง
+                            </p>
+                        </div>
+                        <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white font-bold order-1 md:order-2 my-4 md:my-0 shadow-lg shadow-purple-500/20">
+                            1
+                        </div>
+                        <div class="hidden md:block w-[45%] order-3"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 md:mb-16">
+                        <div class="hidden md:block w-[45%] order-1"></div>
+                        <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white font-bold order-1 md:order-2 my-4 md:my-0 shadow-lg shadow-purple-500/20">
+                            2
+                        </div>
+                        <div class="w-full md:w-[45%] order-2 md:order-3 text-center md:text-left">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">2. วิเคราะห์กลุ่มลูกค้าและคู่แข่ง</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">
+                                กำหนดชัดเจนว่ากลุ่มเป้าหมายของคุณคือใคร (Buyer Persona) และสำรวจตลาดดูว่ามีธุรกิจไหนที่ทำลักษณะนี้อยู่แล้วบ้าง เพื่อดูจุดเด่นจุดด้อยของคู่แข่ง
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 md:mb-16">
+                        <div class="w-full md:w-[45%] order-2 md:order-1 text-center md:text-right">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">3. ออกแบบโมเดลธุรกิจ (Business Model)</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">
+                                กำหนดว่าคุณจะหารายได้อย่างไร มีต้นทุนอะไรบ้าง โดยนิยมเขียนสรุปย่อออกมาในกระดาษหน้าเดียวโดยใช้เครื่องมือ Business Model Canvas
+                            </p>
+                        </div>
+                        <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white font-bold order-1 md:order-2 my-4 md:my-0 shadow-lg shadow-purple-500/20">
+                            3
+                        </div>
+                        <div class="hidden md:block w-[45%] order-3"></div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 md:mb-16">
+                        <div class="hidden md:block w-[45%] order-1"></div>
+                        <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white font-bold order-1 md:order-2 my-4 md:my-0 shadow-lg shadow-purple-500/20">
+                            4
+                        </div>
+                        <div class="w-full md:w-[45%] order-2 md:order-3 text-center md:text-left">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">4. สร้างสินค้าขั้นต่ำ (MVP) เพื่อทดสอบตลาด</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">
+                                อย่าเพิ่งลงทุนมหาศาล จงเริ่มสร้างตัวอย่างผลิตภัณฑ์หรือบริการเวอร์ชันง่ายๆ (Minimum Viable Product) เพื่อนำไปให้ผู้ใช้จริงทดสอบและดูการตอบสนอง
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between">
+                        <div class="w-full md:w-[45%] order-2 md:order-1 text-center md:text-right">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5. ประเมินผล ปรับปรุง และขยายขนาด</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">
+                                นำเอา Feedback จากตลาดที่ได้ในขั้น MVP มาปรับปรุงสินค้า และมองหาลู่ทางการตลาดเพื่อเริ่มโปรโมท และขยายตัวเลขยอดขายอย่างเป็นระบบ
+                            </p>
+                        </div>
+                        <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white font-bold order-1 md:order-2 my-4 md:my-0 shadow-lg shadow-purple-500/20">
+                            5
+                        </div>
+                        <div class="hidden md:block w-[45%] order-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BUSINESS CANVAS (แผนธุรกิจย่อส่วน - Interactive Accordion) -->
+        <section id="business-canvas" class="py-20 bg-white dark:bg-slate-900 border-b border-transparent dark:border-slate-800 theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Informative side -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+                            ทำความรู้จักกับโมเดลธุรกิจยอดนิยม "Business Model Canvas (BMC)"
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300">
+                            แผนธุรกิจหน้าเดียวที่จะทำให้เรามองเห็นโครงสร้างภาพรวมของธุรกิจเราว่าประกอบด้วยอะไร ทำงานสอดประสานกันอย่างไร และจุดใดที่เป็นความท้าทายหลัก
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 font-medium">
+                            💡 คลิกหัวข้อด้านข้างเพื่อดูรายละเอียดของส่วนประกอบหลักทั้ง 4 ฝ่าย
+                        </p>
+                        <div class="p-4 bg-purple-50 dark:bg-purple-950/40 border-l-4 border-purple-600 rounded-r-lg text-sm text-purple-800 dark:text-purple-300">
+                            "หากไม่สามารถตอบคำถามทั้ง 9 ช่องบน BMC ได้ครบ แสดงว่าคุณอาจจะต้องกลับไปวิเคราะห์โมเดลธุรกิจใหม่อีกครั้ง"
+                        </div>
+                    </div>
+
+                    <!-- Interactive Accordion Side -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Accordion Item 1 -->
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition hover:shadow-md">
+                            <button onclick="toggleAccordion('acc-1')" class="w-full flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs">1</span>
+                                    ส่วนด้านหลังบ้าน: พันธมิตรหลัก ทรัพยากรหลัก และกิจกรรมหลัก
+                                </span>
+                                <i id="icon-acc-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                            </button>
+                            <div id="content-acc-1" class="hidden p-5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                                <p><strong>Key Partners (พันธมิตรหลัก):</strong> ใครบ้างที่จะมาช่วยสนับสนุนวัตถุดิบ บริการ หรือกิจกรรมที่เราทำไม่ได้เอง (เช่น ซัพพลายเออร์, พันธมิตรร่วมแบรนด์)</p>
+                                <p><strong>Key Activities (กิจกรรมหลัก):</strong> กิจกรรมสำคัญที่บริษัทต้องลงมือทำเพื่อให้ธุรกิจดำเนินต่อไปได้ (เช่น การผลิต การตลาด การพัฒนาแพลตฟอร์ม)</p>
+                                <p><strong>Key Resources (ทรัพยากรหลัก):</strong> สิ่งที่ต้องมีเพื่อรันธุรกิจ (เช่น พนักงาน, เทคโนโลยี, ลิขสิทธิ์, หน้าร้าน)</p>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 2 -->
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition hover:shadow-md">
+                            <button onclick="toggleAccordion('acc-2')" class="w-full flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs">2</span>
+                                    คุณค่าที่ส่งมอบ: Value Propositions
+                                </span>
+                                <i id="icon-acc-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                            </button>
+                            <div id="content-acc-2" class="hidden p-5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                                <p><strong>Value Propositions (การส่งมอบส่งมอบคุณค่า):</strong> อะไรคือสิ่งที่ทำให้ธุรกิจของคุณแตกต่างโดดเด่นจากผู้อื่น? ช่วยแก้ไขปัญหาให้กับลูกค้าในกลุ่มเป้าหมายอย่างไร หรือมีประโยชน์เฉพาะจุดใดที่ทำให้พวกเขาพึงพอใจและเลือกใช้คุณ</p>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 3 -->
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition hover:shadow-md">
+                            <button onclick="toggleAccordion('acc-3')" class="w-full flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs">3</span>
+                                    ด้านปฏิสัมพันธ์ลูกค้า: ความสัมพันธ์ ช่องทาง และกลุ่มเป้าหมาย
+                                </span>
+                                <i id="icon-acc-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                            </button>
+                            <div id="content-acc-3" class="hidden p-5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                                <p><strong>Customer Relationships (ความสัมพันธ์กับลูกค้า):</strong> วิธีที่เราจะดึงดูด และรักษาฐานลูกค้าไว้ (เช่น บริการตนเอง, บริการแบบพรีเมียมเฉพาะบุคคล, ชุมชนออนไลน์)</p>
+                                <p><strong>Channels (ช่องทางการสื่อสาร):</strong> สื่อใด เว็บไซต์ใด หรือหน้าร้านใดที่ใช้ในการนำส่งคุณค่า of สินค้าไปถึงลูกค้า</p>
+                                <p><strong>Customer Segments (กลุ่มลูกค้าเป้าหมาย):</strong> ใครคือกลุ่มคนที่ยินดีจ่ายเงินซื้อเพื่อแก้ปัญหาของพวกเขากับสินค้าเรา</p>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 4 -->
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition hover:shadow-md">
+                            <button onclick="toggleAccordion('acc-4')" class="w-full flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs">4</span>
+                                    โครงสร้างเงินทุน: ต้นทุนและกระแสรายรับ
+                                </span>
+                                <i id="icon-acc-4" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                            </button>
+                            <div id="content-acc-4" class="hidden p-5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                                <p><strong>Cost Structure (โครงสร้างต้นทุน):</strong> ค่าใช้จ่ายหลักๆ ในการทำงานมีอะไรบ้าง (เช่น เงินเดือนพนักงาน, ค่าโฮสติ้ง, ค่าโฆษณา, ต้นทุนการผลิตสินค้า)</p>
+                                <p><strong>Revenue Streams (ช่องทางการมีรายรับ):</strong> รายรับจะหลั่งไหลมาจากโมเดลใดบ้าง (เช่น การขายขาดตัวสินค้า, ระบบสมาชิกรายเดือน/รายปี (Subscription), ค่าโฆษณา, ค่าธรรมเนียมต่อการใช้งาน)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: ✨ คลินิกที่ปรึกษา AI (AI Entrepreneur Clinic) -->
+        <section id="ai-clinic" class="py-20 bg-purple-50/50 dark:bg-slate-950/60 border-t border-b border-purple-100 dark:border-slate-800 theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header of Section -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ขับเคลื่อนด้วยโมเดล Gemini 2.5 Flash
+                    </span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl mb-4">
+                        ✨ คลินิกที่ปรึกษา AI อัจฉริยะ (AI Entrepreneur Clinic)
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        เครื่องมือประเมินแนวคิดธุรกิจและสวมบทบาทติวเตอร์จำลองเพื่อช่วยเคาะไอเดียวิเคราะห์ปัญหาทางธุรกิจของคุณอย่างทันท่วงที
+                    </p>
+                </div>
+
+                <!-- Active Grid for AI Tools -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    
+                    <!-- Tool 1: AI Idea Analyzer Card -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-purple-100 dark:border-slate-800 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-line-up text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-950 dark:text-white">✨ วิเคราะห์ความเสี่ยงและโครงสร้างไอเดีย</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                                กรอกคำอธิบายหรือไอเดียธุรกิจที่คุณสนใจ (เช่น ร้านขนมสำหรับสายเฮลตี้, แอปหาแม่บ้านรายชั่วโมง) AI จะทำการวิเคราะห์โอกาสและแนะทางพรีเมียมให้ทันที
+                            </p>
+                            
+                            <textarea id="ai-idea-input" rows="4" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm text-slate-800 dark:text-slate-200" placeholder="ตัวอย่าง: ร้านกาแฟรักษ์โลกที่รับแก้วส่วนตัวและจำหน่ายสินค้ารีไซเคิลในย่านใจกลางเมือง..."></textarea>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button id="btn-analyze-idea" class="w-full py-3 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ วิเคราะห์ไอเดียด้วย AI
+                            </button>
+                        </div>
+
+                        <!-- Result Box Analyzer -->
+                        <div id="idea-analyzer-result-box" class="hidden mt-6 p-4 rounded-xl border border-purple-100 dark:border-purple-950 bg-purple-50/30 dark:bg-purple-950/20 max-h-80 overflow-y-auto text-sm text-slate-700 dark:text-slate-300">
+                            <div class="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-400">
+                                <i class="fa-solid fa-star"></i> ผลวิเคราะห์แผนเบื้องต้นโดย AI:
+                            </div>
+                            <div id="idea-analyzer-result-content" class="whitespace-pre-line leading-relaxed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 2: AI Mentor Simulator Card -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-purple-100 dark:border-slate-800 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-comments text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-950 dark:text-white">✨ จำลองแชทกับผู้เชี่ยวชาญ</h3>
+                            </div>
+                            
+                            <!-- Mentor Selectors -->
+                            <div class="grid grid-cols-3 gap-2 mb-4">
+                                <button onclick="selectMentor('investor')" id="m-investor" class="mentor-tab p-2 text-xs border rounded-lg text-center font-medium transition bg-purple-50 dark:bg-purple-950 border-purple-500 text-purple-600 dark:text-purple-400">
+                                    💡 นักลงทุน VC สุดเฮี้ยบ
+                                </button>
+                                <button onclick="selectMentor('marketer')" id="m-marketer" class="mentor-tab p-2 text-xs border rounded-lg text-center font-medium transition border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                                    📣 ปรมาจารย์มาร์เก็ตติ้ง
+                                </button>
+                                <button onclick="selectMentor('serial')" id="m-serial" class="mentor-tab p-2 text-xs border rounded-lg text-center font-medium transition border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+                                    🚀 รุ่นพี่เจ็บมาเยอะ
+                                </button>
+                            </div>
+
+                            <!-- Chat Area -->
+                            <div id="mentor-chat-box" class="h-48 overflow-y-auto border border-slate-100 dark:border-slate-800 rounded-xl p-4 bg-slate-50 dark:bg-slate-950 text-xs space-y-3 mb-4">
+                                <div class="chat-msg system bg-purple-100/60 dark:bg-purple-950/30 p-2.5 rounded-lg text-slate-700 dark:text-slate-300">
+                                    <strong>เมนเทอร์:</strong> สวัสดี! มีแนวคิดไอเดียเด็ดๆ หรือเจอปัญหาในการทำธุรกิจตรงไหนอยู่รึเปล่า? พิมพ์คุยกับฉันได้เลยนะ
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex gap-2">
+                                <input type="text" id="mentor-chat-input" class="flex-1 p-3 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs focus:ring-2 focus:ring-purple-500 outline-none text-slate-800 dark:text-slate-200" placeholder="ถามคำถาม เช่น 'ควรทำการตลาดออนไลน์แบบประหยัดยังไงดี?'">
+                                <button id="btn-send-chat" class="px-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1">
+                                    ส่ง ✨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: INTERACTIVE QUIZ (แบบทดสอบความเป็นผู้ประกอบการ) -->
+        <section id="quiz" class="py-20 bg-slate-50 dark:bg-slate-950 border-t border-b border-slate-100 dark:border-slate-800 theme-transition">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <span class="inline-block px-3 py-1 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
+                        ทดสอบด่วนใน 1 นาที
+                    </span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">
+                        คุณมีความพร้อมในการเป็นผู้ประกอบการแค่ไหน?
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        ลองทำแบบทดสอบทัศนคติเบื้องต้นเพื่อประเมินจุดแข็งและแนวทางที่ควรปรับปรุงเพื่อการก้าวสู่นักธุรกิจ
+                    </p>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div id="quiz-container" class="bg-white dark:bg-slate-900 rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 dark:border-slate-800 relative theme-transition">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mb-8 overflow-hidden">
+                        <div id="quiz-progress" class="bg-purple-600 h-2 w-[20%] transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Step-by-Step Question Views -->
+                    <!-- Question 1 -->
+                    <div id="q1" class="quiz-question-view">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold text-sm">คำถามข้อที่ 1 จาก 5</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-6">เมื่อคุณทำบางอย่างล้มเหลวหรือไม่เป็นไปตามคาด คุณมักจะตอบสนองอย่างไร?</h3>
+                        <div class="space-y-4">
+                            <button onclick="chooseAnswer(1, 3)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ยอมรับ วิเคราะห์ข้อผิดพลาด และพร้อมนำไปปรับปรุงแก้ไข</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(1, 1)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>รู้สึกท้อใจบ่อยครั้ง และอาจจะเปลี่ยนไปทำเรื่องอื่นแทน</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(1, 2)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>พยายามหาคนมาช่วยแก้ไข หรือปล่อยผ่านไปก่อนตามสถานการณ์</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div id="q2" class="quiz-question-view hidden">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold text-sm">คำถามข้อที่ 2 จาก 5</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-6">เมื่อต้องเผชิญกับสถานการณ์ที่เสี่ยงและคาดเดาอนาคตยาก คุณมีความคิดอย่างไร?</h3>
+                        <div class="space-y-4">
+                            <button onclick="chooseAnswer(2, 1)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>เกลียดความเสี่ยง ชอบอะไรที่คาดการณ์ได้อย่างมั่นคงแบบ 100% เท่านั้น</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(2, 3)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ยอมรับว่าความเสี่ยงเป็นเรื่องปกติ และศึกษาข้อมูลเพื่อบริหารความเสี่ยงเหล่านั้น</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(2, 2)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>พร้อมเสี่ยงแม้ไม่มีข้อมูลใดๆ เพื่อให้รู้จริงไปเลย</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div id="q3" class="quiz-question-view hidden">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold text-sm">คำถามข้อที่ 3 จาก 5</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-6">ทักษะการทำงานของตัวคุณเป็นสไตล์แบบใดในปัจจุบัน?</h3>
+                        <div class="space-y-4">
+                            <button onclick="chooseAnswer(3, 1)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>มีความเชี่ยวชาญด้านเดียว และไม่ประสงค์จะยุ่งเกี่ยวงานสายอื่น</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(3, 3)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>มีทักษะรูปตัว T (เก่งแกนหนึ่งลึก และเรียนรู้รอบด้านเพื่อประสานงานผู้อื่นได้)</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(3, 2)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ทำงานได้ทั่วไป ไม่มีทักษะที่เจาะลึกเฉพาะเป็นพิเศษ</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div id="q4" class="quiz-question-view hidden">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold text-sm">คำถามข้อที่ 4 จาก 5</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-6">เวลาที่คุณต้องเสนอแนวคิดใหม่ๆ ให้เพื่อนร่วมทีม แต่มีแต่เสียงคัดค้าน คุณจะจัดการอย่างไร?</h3>
+                        <div class="space-y-4">
+                            <button onclick="chooseAnswer(4, 3)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ฟังข้อโต้แย้งอย่างเปิดใจ ใช้ตัวเลข ข้อมูลประกอบการเจรจาจูงใจ</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(4, 2)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ดึงดันที่จะให้ทุกคนทำตามแผนเดิม เพราะมั่นใจในไอเดียตัวเองมาก</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(4, 1)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ยกเลิกแผนไอเดียนั้นทันที เพื่อหลีกเลี่ยงความขัดแย้งในกลุ่ม</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div id="q5" class="quiz-question-view hidden">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold text-sm">คำถามข้อที่ 5 จาก 5</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-6">คุณมีการวางแผนและจัดการเงินส่วนบุคคลหรือครอบครัวอย่างไร?</h3>
+                        <div class="space-y-4">
+                            <button onclick="chooseAnswer(5, 3)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>มีบัญชีรายรับ-รายจ่ายที่ชัดเจน มีเงินสำรอง และวางแผนการลงทุนเพื่ออนาคต</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(5, 2)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ไม่ได้ทำบันทึกอย่างชัดเจน แต่ระมัดระวังเมื่อเห็นเงินในกระเป๋าเหลือน้อย</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                            <button onclick="chooseAnswer(5, 1)" class="w-full p-4 border border-slate-200 dark:border-slate-800 rounded-xl text-left hover:border-purple-600 dark:hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                                <span>ใช้จ่ายตามใจและใช้แบบเดือนชนเดือนตลอด ไม่มีเก็บออม</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="quiz-result" class="hidden text-center space-y-6">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-tr from-purple-500 to-fuchsia-600 text-white rounded-full text-4xl mb-2 shadow-lg shadow-purple-500/30">
+                            <i id="result-icon" class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">ผลการประเมินศักยภาพของคุณ</h3>
+                        <p class="text-3xl font-extrabold text-purple-600 dark:text-purple-400" id="result-score">คะแนน: -- / 15</p>
+                        
+                        <div class="p-6 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl max-w-lg mx-auto">
+                            <p class="font-semibold text-slate-800 dark:text-white text-lg mb-2" id="result-title">กลุ่มนักบุกเบิกยุคถัดไป</p>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" id="result-desc">
+                                ยินดีด้วย คุณเป็นผู้มีความกล้าได้กล้าเสีย วางแผนอย่างมีกลยุทธ์ และความยืดหยุ่นที่เหมาะสมกับการเริ่มธุรกิจในโลกปัจจุบันอย่างดีมาก!
+                            </p>
+                        </div>
+
+                        <div class="pt-6">
+                            <button onclick="resetQuiz()" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition">
+                                <i class="fa-solid fa-rotate-left mr-2"></i> ทำแบบทดสอบอีกครั้ง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (ข้อมูลผู้พัฒนา) -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Branding in Footer -->
+                <div>
+                    <div class="flex items-center space-x-2 text-white mb-4">
+                        <div class="bg-purple-600 p-2 rounded-lg">
+                            <i class="fa-solid fa-lightbulb text-lg"></i>
+                        </div>
+                        <span class="font-bold text-lg tracking-tight">Biz<span class="text-purple-500">StartUp</span></span>
+                    </div>
+                    <p class="text-sm max-w-sm">
+                        แพลตฟอร์มการเรียนรู้และขับเคลื่อนกลุ่มนวัตกรและผู้ประกอบธุรกิจรายย่อยสู่อนาคตที่ยั่งยืน
+                    </p>
+                </div>
+                
+                <!-- Developer Info Contact -->
+                <div class="flex flex-col md:items-end justify-center space-y-3">
+                    <span class="text-xs uppercase tracking-widest text-slate-500">ผู้พัฒนาเว็บไซต์</span>
+                    <div class="bg-slate-800/80 border border-slate-700/50 rounded-xl p-4 w-full md:w-auto md:min-w-[280px]">
+                        <p class="text-white font-medium text-sm">ณัฏฐณิชา รายากุล</p>
+                        <p class="text-slate-400 text-xs mt-1">ผู้พัฒนาเว็บไซต์และออกแบบ UI/UX</p>
+                        <div class="flex items-center space-x-3 mt-3 text-xs text-purple-400">
+                            <a href="#" class="hover:text-purple-300 transition-colors"><i class="fa-solid fa-envelope mr-1"></i> ติดต่อผู้พัฒนา</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 BizStartUp. สงวนลิขสิทธิ์ทั้งหมด.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-slate-300">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-slate-300">ข้อกำหนดการใช้งาน</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // --- 1. LIGHT/DARK THEME TOGGLE ENGINE ---
+        const htmlElement = document.documentElement;
+        
+        // ฟังก์ชันสลับโหมด
+        function toggleTheme() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                updateThemeIcons(false);
+            } else {
+                htmlElement.classList.add('dark');
+                updateThemeIcons(true);
+            }
+        }
+
+        // อัปเดตสัญลักษณ์ดวงอาทิตย์/ดวงจันทร์
+        function updateThemeIcons(isDark) {
+            const iconDesktop = document.getElementById('theme-icon-desktop');
+            const iconMobileBar = document.getElementById('theme-icon-mobile-bar');
+            
+            if (isDark) {
+                iconDesktop.className = 'fa-solid fa-sun text-xl text-yellow-400';
+                iconMobileBar.className = 'fa-solid fa-sun text-xl text-yellow-400';
+            } else {
+                iconDesktop.className = 'fa-solid fa-moon text-xl';
+                iconMobileBar.className = 'fa-solid fa-moon text-xl';
+            }
+        }
+
+        // เชื่อมโยง Event Listeners ของปุ่ม
+        document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+        document.getElementById('theme-toggle-mobile-bar').addEventListener('click', toggleTheme);
+
+
+        // --- 2. RESPONSIVE MOBILE MENU NAVIGATION ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = 'fa-solid fa-xmark text-xl'; // Close icon
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl'; // Hamburger icon
+            }
+        });
+
+        // Close mobile menu on clicking any navigation link
+        const mobileNavLinks = mobileMenu.querySelectorAll('a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+
+        // --- 3. INTERACTIVE ACCORDION (BUSINESS MODEL CANVAS) ---
+        function toggleAccordion(id) {
+            const content = document.getElementById('content-' + id);
+            const icon = document.getElementById('icon-' + id);
+            
+            // Toggle Content Visibility
+            if (content.classList.contains('hidden')) {
+                // First close all other accordions
+                document.querySelectorAll('[id^="content-acc-"]').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('[id^="icon-acc-"]').forEach(el => {
+                    el.classList.remove('rotate-180');
+                    el.classList.add('text-slate-400');
+                });
+                
+                // Open Current Accordion
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180', 'text-purple-600', 'dark:text-purple-400');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180', 'text-purple-600', 'dark:text-purple-400');
+                icon.classList.add('text-slate-400');
+            }
+        }
+
+
+        // --- 4. QUIZ LOGIC AND SCORING SYSTEM ---
+        let currentStep = 1;
+        let score = 0;
+
+        function chooseAnswer(questionNum, points) {
+            score += points;
+            
+            // Hide current view
+            document.getElementById('q' + questionNum).classList.add('hidden');
+            
+            // Move to next question or show result
+            if (questionNum < 5) {
+                currentStep = questionNum + 1;
+                document.getElementById('q' + currentStep).classList.remove('hidden');
+                
+                // Progress Bar Update
+                const progressPercentage = (currentStep / 5) * 100;
+                document.getElementById('quiz-progress').style.width = progressPercentage + '%';
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            // Hide progress bar wrapper
+            document.getElementById('quiz-progress').parentElement.classList.add('hidden');
+            
+            // Set Result Info
+            const scoreDisplay = document.getElementById('result-score');
+            const resTitle = document.getElementById('result-title');
+            const resDesc = document.getElementById('result-desc');
+            const resIcon = document.getElementById('result-icon');
+            
+            scoreDisplay.innerText = "คะแนนคุณได้: " + score + " / 15";
+            
+            if (score >= 12) {
+                resTitle.innerText = "ผู้บุกเบิกที่มีความพร้อมสูงมาก (Visionary Innovator)";
+                resDesc.innerText = "คุณมีทัศนคติที่ดีเลิศพร้อมรับความเสี่ยงและพร้อมเรียนรู้สิ่งใหม่ๆ ตลอดเวลา การวิเคราะห์แผนงานและการจัดการความยืดหยุ่นที่ฉลาดเป็นจุดแข็ง คุณอยู่ในช่วงที่เหมาะสมมากในการเริ่มทดลองทำ MVP เพื่อเริ่มทำไอเดียให้เป็นจริง!";
+                resIcon.className = "fa-solid fa-rocket";
+            } else if (score >= 8) {
+                resTitle.innerText = "นักสร้างโอกาสที่มีเหตุผล (Strategic Planner)";
+                resDesc.innerText = "คุณมีความเหมาะสมและมีแนวคิดแบบผู้ประกอบการที่ดี แต่อาจต้องการที่ปรึกษาหรือการพาร์ทเนอร์เพื่ออุดช่องโหว่ด้านความชำนาญ หรือการทดลองตลาดให้กล้าหาญมากขึ้น แนะนำให้เริ่มศึกษาการเขียนแผน Business Model Canvas ค้นหาพาร์ทเนอร์และค่อยๆ เดินหน้าอย่างรอบคอบ";
+                resIcon.className = "fa-solid fa-chart-pie";
+            } else {
+                resTitle.innerText = "ผู้แสวงหาทักษะทางเลือกใหม่ (Aspirational Builder)";
+                resDesc.innerText = "คุณเพิ่งจะเข้าสู่โลกของผู้ประกอบการ และมีนิสัยที่ค่อนข้างต้องการความปลอดภัยและการวิเคราะห์ที่มั่นคงสูง ลองปรับลดความกลัวในการล้มเหลวลง และหัดฝึกทักษะทางการเงินและการเข้าใจผู้คนเพิ่มเติม คุณสามารถประสบความสำเร็จได้ด้วยการร่วมงานกับเพื่อนร่วมทีมที่มีลักษณะเชิงรุก!";
+                resIcon.className = "fa-solid fa-lightbulb";
+            }
+            
+            // Show result section
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            // Reset variables
+            currentStep = 1;
+            score = 0;
+            
+            // Reset Progress Bar
+            document.getElementById('quiz-progress').style.width = '20%';
+            document.getElementById('quiz-progress').parentElement.classList.remove('hidden');
+            
+            // Hide result section
+            document.getElementById('quiz-result').classList.add('hidden');
+            
+            // Show only first question
+            for (let i = 2; i <= 5; i++) {
+                document.getElementById('q' + i).classList.add('hidden');
+            }
+            document.getElementById('q1').classList.remove('hidden');
+        }
+
+
+        // Active state in desktop menu bar based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = 'hero';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+
+        // =========================================================
+        // --- 5. GEMINI API LLM-POWERED INTEGRATION SERVICE ---
+        // =========================================================
+        
+        // ฟังก์ชันเรียกใช้ Gemini API พร้อมการทำ Exponential Backoff
+        async function callGemini(promptText, systemInstruction = "") {
+            const apiKey = ""; // ปล่อยเป็นค่าว่างเพื่อให้ระบบ runtime ฉีดคีย์เข้ามาทำงานอัตโนมัติ
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }]
+            };
+            
+            if (systemInstruction) {
+                payload.systemInstruction = {
+                    parts: [{ text: systemInstruction }]
+                };
+            }
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "ขออภัย ไม่พบคำตอบจาก AI";
+                    }
+                } catch (err) {
+                    // ไม่ล็อกขัดข้องเพื่อให้เงียบตามเงื่อนไข แต่จะดีเลย์และ retry อีกรอบ
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("ระบบเชื่อมต่อ AI ล้มเหลว กรุณาลองใหม่อีกครั้งในภายหลัง");
+        }
+
+        // --- ฟีเจอร์ที่ 1: วิเคราะห์ไอเดียธุรกิจ ---
+        const btnAnalyzeIdea = document.getElementById('btn-analyze-idea');
+        const ideaInput = document.getElementById('ai-idea-input');
+        const ideaResultBox = document.getElementById('idea-analyzer-result-box');
+        const ideaResultContent = document.getElementById('idea-analyzer-result-content');
+
+        btnAnalyzeIdea.addEventListener('click', async () => {
+            const ideaText = ideaInput.value.trim();
+            if (!ideaText) {
+                alertUser("กรุณากรอกไอเดียธุรกิจของคุณก่อนเพื่อทำการวิเคราะห์ค่ะ");
+                return;
+            }
+
+            // แสดงสถานะการโหลด
+            btnAnalyzeIdea.disabled = true;
+            btnAnalyzeIdea.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> กำลังวิเคราะห์ไอเดียด้วยระบบ AI...';
+            ideaResultBox.classList.remove('hidden');
+            ideaResultContent.innerHTML = "กำลังประมวลผลข้อมูลไอเดียของคุณ และเปรียบเทียบตลาดเชิงรุกในระบบคลาวด์ โปรดรอสักครู่...";
+
+            const systemPrompt = "คุณคือสุดยอดนักวิเคราะห์โมเดลธุรกิจชั้นนำและเมนเทอร์สตาร์ทอัพรุ่นใหม่ หน้าที่ของคุณคือให้คำแนะนำที่เป็นรูปธรรม สร้างสรรค์ และตรงไปตรงมาแก่ผู้ใช้ โดยประเมินไอเดียที่ผู้ใช้ส่งมาในหัวข้อ: 1) ความเป็นไปได้เชิงพานิชย์ 2) จุดเด่นจุดแตกต่างที่ควรสร้าง (USP) 3) แนะนำกลุ่มเป้าหมายที่แท้จริง และ 4) อุปสรรค/ความเสี่ยงหลักที่ควรระวัง โปรดเขียนอธิบายด้วยภาษาไทยที่เป็นมิตร ชัดเจน เข้าใจง่าย และจัดหัวข้อให้น่าอ่าน";
+
+            try {
+                const analysisResult = await callGemini(ideaText, systemPrompt);
+                ideaResultContent.innerHTML = formatMarkdown(analysisResult);
+            } catch (error) {
+                ideaResultContent.innerHTML = `<span class="text-red-500 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> ขัดข้อง: ${error.message}</span>`;
+            } finally {
+                btnAnalyzeIdea.disabled = false;
+                btnAnalyzeIdea.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> ✨ วิเคราะห์ไอเดียด้วย AI';
+            }
+        });
+
+        // --- ฟีเจอร์ที่ 2: จำลองการแชทกับเมนเทอร์สตาร์ทอัพ ---
+        let currentMentor = 'investor';
+        const chatInput = document.getElementById('mentor-chat-input');
+        const btnSendChat = document.getElementById('btn-send-chat');
+        const chatBox = document.getElementById('mentor-chat-box');
+
+        const mentorProfiles = {
+            investor: {
+                name: "นักลงทุน VC สุดเฮี้ยบ",
+                instruction: "คุณคือ VC นักลงทุนร่วมทุนปากร้ายแต่ใจดี เน้นประเมินความคุ้มค่า ตัวเลข ยอดขาย การเติบโต และความคุ้มทุนของโปรเจกต์ ตอบแบบตรงๆ บดขยี้จุดอ่อนแบบโปรเฟสชันนอล เพื่อให้ผู้ประกอบการแก้ไขปัญหาได้จริง พูดภาษาไทยแบบเฉียบขาด ชัดเจน มีเหตุผล และชอบตั้งคำถามชวนคิดเรื่องการหาเงิน"
+            },
+            marketer: {
+                name: "ปรมาจารย์มาร์เก็ตติ้ง",
+                instruction: "คุณคือผู้เชี่ยวชาญการตลาดดิจิทัลและเทรนด์ใหม่ๆ ครีเอทีฟสุดโต่ง ชอบแนะนำวิธียิงโฆษณา การทำไวรัลคอนเทนต์ ติ๊กต็อก อินฟลูเอนเซอร์ และการดึงดูดลูกค้าด้วยต้นทุนต่ำ พูดด้วยน้ำเสียงตื่นเต้น กระตือรือร้น ทันสมัย และให้คำแนะนำเชิงปฏิบัติการตลาดในไทยได้เป็นเลิศ"
+            },
+            serial: {
+                name: "รุ่นพี่สตาร์ทอัพที่เจ็บมาเยอะ",
+                instruction: "คุณคือผู้ประกอบการที่ล้มลุกคลุกคลาน เจ็บมาเยอะจากการเริ่มทำธุรกิจพังไป 3 ที่และสุดท้ายรอดตัว มีความเห็นอกเห็นใจสูง คุยแบบเป็นพี่เป็นน้อง ปลอบใจ ให้สติ เน้นเรื่องการจ้างทีม การรักษาจิตวิญญาณการไม่ยอมแพ้ และการทำสินค้าแบบประหยัดสุดๆ (Bootstrap)"
+            }
+        };
+
+        function selectMentor(type) {
+            currentMentor = type;
+            
+            // อัปเดตแท็บ UI
+            document.querySelectorAll('.mentor-tab').forEach(tab => {
+                tab.className = "mentor-tab p-2 text-xs border rounded-lg text-center font-medium transition border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50";
+            });
+            
+            const activeTab = document.getElementById('m-' + type);
+            activeTab.className = "mentor-tab p-2 text-xs border rounded-lg text-center font-medium transition bg-purple-50 dark:bg-purple-950 border-purple-500 text-purple-600 dark:text-purple-400";
+            
+            // ล้างหน้าจอแชทและทักทายใหม่ตามบทบาท
+            chatBox.innerHTML = `
+                <div class="chat-msg system bg-purple-100/60 dark:bg-purple-950/30 p-2.5 rounded-lg text-slate-700 dark:text-slate-300">
+                    <strong>${mentorProfiles[type].name}:</strong> ยินดีที่ได้คุยด้วย! ฉันพร้อมตอบคำถามในมุมมองของฉันแล้ว ลองทักหรือถามปัญหาธุรกิจของคุณมาสิ!
+                </div>
+            `;
+        }
+
+        btnSendChat.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        async function sendChatMessage() {
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            // แสดงข้อความของผู้ใช้บนจอแชท
+            appendChatMessage("คุณ", userText, "bg-slate-100 dark:bg-slate-800 self-end text-slate-800 dark:text-slate-200");
+            chatInput.value = "";
+
+            // แสดงสถานะการพิมพ์ของบอท
+            const loadingMsgId = "loading-" + Date.now();
+            appendChatMessage(mentorProfiles[currentMentor].name, "กำลังวิเคราะห์เพื่อตอบ...", "bg-purple-50 dark:bg-purple-950/40 animate-pulse text-purple-600 dark:text-purple-400", loadingMsgId);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await callGemini(userText, mentorProfiles[currentMentor].instruction);
+                // ลบข้อความดาวน์โหลดเดิมออกและแทนที่ด้วยผลลัพธ์จาก API
+                const loaderEl = document.getElementById(loadingMsgId);
+                if (loaderEl) loaderEl.remove();
+                
+                appendChatMessage(mentorProfiles[currentMentor].name, response, "bg-purple-100/60 dark:bg-purple-950/30 text-slate-700 dark:text-slate-300");
+            } catch (err) {
+                const loaderEl = document.getElementById(loadingMsgId);
+                if (loaderEl) loaderEl.remove();
+                appendChatMessage("ระบบ", "ขออภัย ระบบเชื่อมต่อ AI มีปัญหาชั่วคราวกรุณาลองพิมพ์ถามใหม่อีกครั้งค่ะ", "bg-red-50 text-red-500 border border-red-100");
+            }
+            
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function appendChatMessage(sender, text, classes, id = "") {
+            const messageElement = document.createElement("div");
+            if (id) messageElement.id = id;
+            messageElement.className = `chat-msg p-2.5 rounded-lg ${classes}`;
+            messageElement.innerHTML = `<strong>${sender}:</strong> ${formatMarkdown(text)}`;
+            chatBox.appendChild(messageElement);
+        }
+
+        // ตัวฟอร์แมตมาร์กดาวน์อย่างง่ายสำหรับแชทบ็อกซ์
+        function formatMarkdown(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`([^`]+)`/g, '<code class="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded">$1</code>')
+                .replace(/\n/g, '<br>');
+        }
+
+        // ฟังก์ชันแสดงกล่องแจ้งเตือนของระบบ (แบบไม่ใช่ window.alert เพื่อกันปัญหากล่องบล็อก iframe)
+        function alertUser(msg) {
+            const alertBox = document.createElement("div");
+            alertBox.className = "fixed bottom-5 right-5 z-50 bg-purple-600 text-white p-4 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-10 opacity-0 flex items-center gap-2 max-w-sm";
+            alertBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>${msg}</span>`;
+            document.body.appendChild(alertBox);
+            
+            // อนิเมชันเลื่อนขึ้น
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+
+            // ปิดตัวเองใน 3 วินาที
+            setTimeout(() => {
+                alertBox.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => alertBox.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
